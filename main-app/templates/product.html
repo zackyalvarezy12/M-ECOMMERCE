@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Product Notification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+    
+    <style type="text/css">
+        body, table, td, a {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table, td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+        }
+        table {
+            border-collapse: collapse !important;
+        }
+        body {
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            background-color: #eeeeee;
+        }
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+        @media screen and (max-width: 480px) {
+            .mobile-hide { display: none !important; }
+            .mobile-center { text-align: center !important; }
+        }
+        div[style*="margin: 16px 0;"] { margin: 0 !important; }
+    </style>
+</head>
+
+<body>
+    <div style="display:none; font-size:1px; color:#fefefe; line-height:1px; font-family:Open Sans, Helvetica, Arial, sans-serif; max-height:0; max-width:0; opacity:0; overflow:hidden;">
+        Product update notification
+    </div>
+
+    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+            <td align="center" bgcolor="#eeeeee">
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;">
+                    
+                    <tr>
+                        <td align="center" valign="top" style="font-size:0; padding:35px;" bgcolor="#ff7361">
+                            <div style="display:inline-block; max-width:50%; min-width:100px; width:100%; vertical-align:top;">
+                                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:300px;">
+                                    <tr>
+                                        <td align="left" valign="top" style="font-family:Open Sans, Helvetica, Arial, sans-serif; font-size:36px; font-weight:800; line-height:48px;" class="mobile-center">
+                                            <h1 style="margin:0; color:#ffffff;">{{ data.product['data']['name'] if data.product and 'data' in data.product else 'Produk Tidak Ditemukan' }}</h1>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div style="display:inline-block; max-width:50%; min-width:100px; width:100%; vertical-align:top;" class="mobile-hide">
+                                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:300px;">
+                                    <tr>
+                                        <td align="right" valign="top" style="font-family:Open Sans, Helvetica, Arial, sans-serif; font-size:18px; font-weight:400;">
+                                            <p style="margin:0; color:#ffffff;">
+                                                <a href="#" target="_blank" style="color:#ffffff; text-decoration:none;">
+                                                    IDR {{ data.product['data']['price'] if data.product and 'data' in data.product else 'N/A' }} &nbsp;
+                                                </a>
+                                            </p>
+                                        </td>
+                                        <td>
+                                            <a href="#" target="_blank">
+                                                <img src="https://img.icons8.com/dusk/64/000000/add-shopping-cart.png" width="27" height="23" alt="Add to cart" />
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="center" style="padding:35px; background-color:#ffffff;" bgcolor="#ffffff">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;">
+                                <tr>
+                                    <td align="center" style="font-family:Open Sans, Helvetica, Arial, sans-serif; font-size:16px; line-height:24px; padding-bottom:15px; border-bottom:3px solid #eeeeee;">
+                                        <img src="data:image/jpeg;base64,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" width="190" height="187" alt="Product image" />
+                                        <h2 style="font-size:30px; font-weight:800; color:#333333; margin:10px 0;">
+                                            Sold out: {{ data.cart if data.cart is not none else 0 }}
+                                        </h2>
+                                        <p style="color:#777777;">
+                                             "{{ data.product['data']['description'] if data.product and 'data' in data.product else 'Deskripsi tidak tersedia' }}" 
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="padding:25px 0;">
+                                        <table border="0" cellspacing="0" cellpadding="0">
+                                            <tr>
+                                                <td align="center" bgcolor="#ed8e20" style="border-radius:5px;">
+                                                    <a href="#" target="_blank" style="font-size:18px; font-family:Open Sans, Helvetica, Arial, sans-serif; color:#ffffff; text-decoration:none; padding:15px 30px; border:1px solid #ed8e20; display:block; border-radius:5px;">
+                                                        Finish Order
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                    </tr>
+
+                    <tr>
+                        <td align="center" bgcolor="#ffffff" style="padding:35px; border-top:1px solid #dddddd;">
+                            <img src="https://img.icons8.com/dusk/64/000000/ms-share-point.png" width="37" height="37" alt="Reviews" />
+                            <p style="font-family:Open Sans, Helvetica, Arial, sans-serif; font-size:14px; font-weight:800; color:#333333; margin:10px 0;">Reviews</p>
+                            <div style="text-align:left; font-family:Open Sans, Helvetica, Arial, sans-serif; font-size:14px; color:#777777;">
+                                {% for r in data.review %}
+                                    <strong>{{ r['review']['ratings'] }}</strong><br>
+                                    {{ r['review']['comment'] }}<br>
+                                {% endfor %}
+                            </div>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

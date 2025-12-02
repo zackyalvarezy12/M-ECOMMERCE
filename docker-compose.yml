@@ -1,4 +1,17 @@
+version: '3.8'
 services:
+  main-app:
+    build:
+      context: ./main-app
+      dockerfile: Dockerfile
+    ports:
+      - 3005:3005
+    depends_on:
+      - product-service
+      - cart-service
+      - review-service
+    environment:
+      - HOSTNAME=main-app
 
   product-service:
     build:
@@ -19,7 +32,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-
 
   cart-service:
     build:
@@ -44,23 +56,23 @@ services:
     command: bash -c "php artisan migrate && php -S 0.0.0.0:3002 -t public"
 
   review-service:
-      build:
-        context: ./review-service  
-        dockerfile: Dockerfile
-      ports:
-        - "3003:3003"
-      environment:
-        - MONGO_USER=root
-        - MONGO_PASSWORD=Dev@root23
-        - MONGO_HOST=review-db
-      depends_on:
-        - review-db
-      healthcheck:
-        test: ["CMD", "mongo", "--eval", "db.stats()"]
-        interval: 10s
-        retries: 5
-        start_period: 30s
-        timeout: 5s
+    build:
+      context: ./review-service
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3003"
+    environment:
+      - MONGO_USER=root
+      - MONGO_PASSWORD=Dev@root23
+      - MONGO_HOST=review-db
+    depends_on:
+      - review-db
+    healthcheck:
+      test: ["CMD", "mongo", "--eval", "db.stats()"]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+      timeout: 5s
 
   product-db:
     image: mysql:8.0
@@ -76,7 +88,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-
 
   cart-db:
     image: postgres:13
@@ -94,18 +105,78 @@ services:
       timeout: 5s
 
   review-db:
-      image: mongo:6.0
-      container_name: review-db
-      ports:
-        - "27017:27017"
-      environment:
-        MONGO_INITDB_ROOT_USERNAME: root
-        MONGO_INITDB_ROOT_PASSWORD: Dev@root23
-      volumes:
-        - review-db-data:/data/db
-   
+    image: mongo:6.0
+    container_name: review-db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: Dev@root23
+    volumes:
+      - review-db-data:/data/db
+
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile
+    container_name: user-service
+    ports:
+      - "4000:4000"
+    environment:
+      - DB_HOST=user-db
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=userdb
+    depends_on:
+      user-db:
+        condition: service_healthy
+    command: ["node", "server.js"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--host=user-db", "--user=root", "--password=root"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  user-db:
+    image: mysql:8.0
+    container_name: user-db
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=userdb
+    ports:
+      - "3309:3306"
+    volumes:
+      - user-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./user-service/frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    ports:
+      - "3006:3000"
+    depends_on:
+      - user-service
+    environment:
+      - REACT_APP_API_URL=http://user-service:4000
+      - HOST=0.0.0.0
+      - CHOKIDAR_USEPOLLING=true
+    command: ["npm", "start"]
+    volumes:
+      - ./user-service/frontend:/app
+      - /app/node_modules
+
 
 volumes:
   product-db-data:
   cart-db-data:
   review-db-data:
+  user-db-data:

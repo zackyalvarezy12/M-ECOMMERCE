@@ -1,0 +1,20 @@
+{
+  "name": "m-ecommerce",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zackyalvarezy12/M-ECOMMERCE.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/zackyalvarezy12/M-ECOMMERCE/issues"
+  },
+  "homepage": "https://github.com/zackyalvarezy12/M-ECOMMERCE#readme",
+  "description": ""
+}
